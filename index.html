@@ -1343,6 +1343,8 @@
       { id: 'A7', name: 'Chocolate Extra', price: 4.00, emoji: '🍫', categoryScope: 'Pastéis Doces', active: true }
     ];
 
+    const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3eQ9_rXWFP2WREOloQig-EZXdzr3bY1Btl6w2RD7d8PKzkPr5itN0HOgoKMdHnVg/exec';
+
     let state = {
       products: JSON.parse(localStorage.getItem('pe_products')) || DEFAULT_PRODUCTS,
       addons: JSON.parse(localStorage.getItem('pe_addons')) || DEFAULT_ADDONS,
@@ -1352,7 +1354,7 @@
       selectedCategory: 'Todos',
       myOrderId: localStorage.getItem('pe_my_order_id') || null,
       lastKnownMyStatus: localStorage.getItem('pe_my_order_status') || null,
-      scriptUrl: localStorage.getItem('pe_script_url') || '',
+      scriptUrl: localStorage.getItem('pe_script_url') || DEFAULT_SCRIPT_URL,
       adminPin: localStorage.getItem('pe_admin_pin') || '1234',
       unlocked: sessionStorage.getItem('pe_unlocked') === 'true',
       pendingTargetView: null,
@@ -1363,6 +1365,9 @@
       isCounterSalePaying: false,
       addonSelectorContext: null
     };
+
+ 
+
 
     /* ============================================================================
        INICIALIZAÇÃO & MODO CLIENTE (QR CODE)
